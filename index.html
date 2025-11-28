@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Are Beautiful</title>
+    <style>
+        body {
+            /* Stage 1/2 Background */
+            background-color: #FFC0CB; /* Pink as base */
+            background-image: url('https://www.transparenttextures.com/patterns/roses.png'); /* Default background */
+            background-repeat: repeat;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        #game-container {
+            background-color: rgba(255, 255, 255, 0.8); 
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            z-index: 10; 
+        }
+        
+        .start-button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .start-button:hover {
+            background-color: #c2185b;
+        }
+
+        /* The message text on the final page */
+        #final-message {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1>Hey Birthday Girl!</h1>
+        <button class="start-button" onclick="startGame()">Click here if you are pretty</button>
+    </div>
+
+    <script>
+        // No image paths needed!
+
+        function startGame() {
+            // STAGE 2: Affirmation Page (Text only, no image)
+            const container = document.getElementById('game-container');
+            container.innerHTML = `
+                <h2>Yes Ma'am!!! You are Pretty</h2>
+                <p style="margin-top: 20px;">You know it's true.</p>
+                <button class="start-button" onclick="nextStep()">Click here for your message</button>
+            `;
+        }
+        
+        function nextStep() {
+            // STAGE 3: Final Message Page (No further button/link)
+            const container = document.getElementById('game-container');
+            
+            // Revert background to original rose pattern (if it had been changed)
+            document.body.style.backgroundImage = "url('https://www.transparenttextures.com/patterns/roses.png')";
+            document.body.style.backgroundColor = '#FFC0CB';
+
+            // Update Content
+            container.innerHTML = `
+                <p id="final-message">
+                    I know you get this often in your life, but thanks for being a beautiful phase of my life.
+                    Please know this, that you deserve every bit of happiness this world has to offer.
+                </p>
+                <h3 style="margin-top: 30px; color: #e91e63;">Happy Birthday! ❤️</h3>
+            `;
+            container.style.color = '#333'; 
+        }
+    </script>
+</body>
+</html>
